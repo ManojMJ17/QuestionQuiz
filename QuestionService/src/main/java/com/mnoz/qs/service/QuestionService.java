@@ -30,6 +30,16 @@ public class QuestionService {
 		return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
 	}
 
+	public ResponseEntity<List<String>> getCategories() {
+		try {
+			return new ResponseEntity<>(questionDao.findDistinctCategories(), HttpStatus.OK);
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+	}
+
 	public ResponseEntity<List<Question>> getQuestionsByCategory(String category) {
 		try {
 			return new ResponseEntity<>(questionDao.findByCategory(category), HttpStatus.OK);

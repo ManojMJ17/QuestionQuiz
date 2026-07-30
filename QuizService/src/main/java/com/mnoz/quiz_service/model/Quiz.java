@@ -15,7 +15,9 @@ public class Quiz {
 	private Integer id;
 	
 	private String title;
-	
+
+	private String category;
+
 	@ElementCollection
 	private List<Integer> questions;
 
@@ -33,6 +35,14 @@ public class Quiz {
 
 	public void setTitle(String title) {
 		this.title = title;
+	}
+
+	public String getCategory() {
+		return category;
+	}
+
+	public void setCategory(String category) {
+		this.category = category;
 	}
 
 	public List<Integer> getQuestions() {

@@ -1,6 +1,6 @@
 # QuizSphere - Java Microservices Quiz Platform
 
-A backend application built using the Spring Boot microservices ecosystem to demonstrate modern distributed system architecture. The project provides authentication, quiz management, and question management services connected through an API Gateway and Service Registry.
+A full-stack quiz platform: a Spring Boot microservices backend (service discovery, API Gateway, inter-service communication, Docker) paired with a React + TypeScript frontend that talks exclusively to the API Gateway.
 
 > **Note:** This project was developed as a hands-on learning exercise while exploring Spring Boot Microservices. It demonstrates practical implementation of service discovery, API Gateway, inter-service communication, JWT authentication, Docker, and load balancing.
 
@@ -19,6 +19,7 @@ A backend application built using the Spring Boot microservices ecosystem to dem
 - Inter-service Communication using OpenFeign
 - Load Balancing
 - Docker Support
+- React frontend with category browsing, timed quiz attempts, scoring, answer review, and a local leaderboard
 
 ---
 
@@ -33,6 +34,18 @@ A backend application built using the Spring Boot microservices ecosystem to dem
 - Spring Cloud OpenFeign
 - Spring Cloud Netflix Eureka
 - Spring Data JPA
+
+### Frontend
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- TanStack Query
+- Zustand
+- Axios
+- React Hook Form
 
 ### Database
 
@@ -55,6 +68,7 @@ A backend application built using the Spring Boot microservices ecosystem to dem
 ```
 QuizSphere
 │
+├── frontend
 ├── ApiGateway
 ├── AuthService
 ├── QuestionService
@@ -137,6 +151,17 @@ Responsible for
 
 ---
 
+### Frontend
+
+A React + TypeScript SPA that talks **only** to the API Gateway (`http://localhost:8765`) — it never
+calls QuestionService or QuizService directly. See [frontend/README.md](frontend/README.md) for
+details on structure and available scripts.
+
+Pages: Home, Quiz Categories, Available Quizzes, Start Quiz, Quiz Attempt, Quiz Result, Leaderboard
+(client-side only, since the backend doesn't persist results), About, and a 404 page.
+
+---
+
 ## Getting Started
 
 Clone the repository
@@ -151,11 +176,25 @@ Navigate to the project
 cd quizsphere-microservices
 ```
 
-Start the services
+Start the backend services
 
 ```bash
 docker compose up
 ```
+
+This exposes the API Gateway on `http://localhost:8765`, Eureka on `http://localhost:8761`, and
+Postgres on `5432`. QuestionService and QuizService are only reachable through the gateway.
+
+Run the frontend (in a separate terminal)
+
+```bash
+cd frontend
+npm install
+cp .env.example .env   # VITE_API_BASE_URL defaults to http://localhost:8765
+npm run dev
+```
+
+The app is served at `http://localhost:5173`.
 
 ---
 

@@ -35,6 +35,11 @@ public class QuestionController {
 		return questionService.getAllQuestions();
 	}
 
+	@GetMapping("categories")
+	public ResponseEntity<List<String>> getCategories() {
+		return questionService.getCategories();
+	}
+
 	@GetMapping("category/{category}")
 	public ResponseEntity<List<Question>> getQuestionsByCategory(@PathVariable String category) {
 		return questionService.getQuestionsByCategory(category);

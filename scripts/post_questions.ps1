@@ -14,7 +14,7 @@
 #>
 
 param(
-    [string]$JsonFile = (Join-Path $PSScriptRoot "questions.json"),
+    [string]$JsonFile = (Join-Path $PSScriptRoot "questions_v2.json"),
     [string]$BaseUrl = "http://localhost:8765"
 )
 

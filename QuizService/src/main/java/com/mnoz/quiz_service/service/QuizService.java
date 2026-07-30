@@ -22,16 +22,31 @@ public class QuizService {
 	@Autowired
 	QuizInterface quizInterface;
 
-	public ResponseEntity<String> createQuiz(String category, int numQ, String title) {
+	public ResponseEntity<Quiz> createQuiz(String category, int numQ, String title) {
 
 		List<Integer> questions = quizInterface.generateQuestionsForQuiz(category, numQ).getBody();
 		Quiz quiz = new Quiz();
 		quiz.setTitle(title);
+		quiz.setCategory(category);
 		quiz.setQuestions(questions);
 
-		quizDao.save(quiz);
+		Quiz saved = quizDao.save(quiz);
 
-		return new ResponseEntity<>("Success", HttpStatus.CREATED);
+		return new ResponseEntity<>(saved, HttpStatus.CREATED);
+	}
+
+	public ResponseEntity<List<Quiz>> getAllQuizzes() {
+		return new ResponseEntity<>(quizDao.findAll(), HttpStatus.OK);
+	}
+
+	public ResponseEntity<List<Quiz>> getQuizzesByCategory(String category) {
+		return new ResponseEntity<>(quizDao.findByCategory(category), HttpStatus.OK);
+	}
+
+	public ResponseEntity<Quiz> getQuizById(Integer id) {
+		return quizDao.findById(id)
+				.map(quiz -> new ResponseEntity<>(quiz, HttpStatus.OK))
+				.orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
 	}
 
 	public ResponseEntity<List<QuestionWrapper>> getQuestions(Integer id) {
