@@ -1,15 +1,13 @@
-# QuizSphere - Java Microservices Quiz Platform
+# QuizSphere — Spring Boot Microservices Quiz Platform
 
 A full-stack quiz platform: a Spring Boot microservices backend (service discovery, API Gateway, inter-service communication, Docker) paired with a React + TypeScript frontend that talks exclusively to the API Gateway.
 
-> **Note:** This project was developed as a hands-on learning exercise while exploring Spring Boot Microservices. It demonstrates practical implementation of service discovery, API Gateway, inter-service communication, JWT authentication, Docker, and load balancing.
+> **Note:** This project was developed as a hands-on learning exercise while exploring Spring Boot Microservices. It demonstrates practical implementation of service discovery, API Gateway, inter-service communication, Docker, and load balancing.
 
 ---
 
 ## Features
 
-- Authentication using JWT
-- User Registration & Login
 - Question Management
 - Quiz Creation
 - Quiz Evaluation
@@ -49,11 +47,12 @@ A full-stack quiz platform: a Spring Boot microservices backend (service discove
 
 ### Database
 
-- PostgreSQL / MySQL _(update with the one you used)_
+- PostgreSQL 17
 
 ### Infrastructure
 
 - Docker
+- Docker Compose
 
 ### Tools
 
@@ -70,7 +69,6 @@ QuizSphere
 │
 ├── frontend
 ├── ApiGateway
-├── AuthService
 ├── QuestionService
 ├── QuizService
 ├── ServiceRegistry
@@ -83,32 +81,36 @@ QuizSphere
 
 ## Architecture
 
-The application follows a microservices architecture where every service has a single responsibility.
+The application follows a **Spring Boot Microservices Architecture**. Client requests are routed through the **API Gateway**, which discovers backend services via **Eureka Service Registry**. The **Question Service** and **Quiz Service** communicate using **OpenFeign**, while PostgreSQL provides persistent storage. All backend components are containerized using Docker Compose.
 
-- API Gateway routes client requests.
-- Eureka Server handles service discovery.
-- Auth Service manages authentication and JWT.
-- Question Service manages questions.
-- Quiz Service manages quizzes.
-- OpenFeign enables communication between services.
-- Docker simplifies deployment.
+<p align="center">
+  <img src="./assets/architecture.png" alt="QuizSphere Microservices Architecture" width="900"/>
+</p>
 
-> Architecture diagram coming soon.
+### Request Flow
+
+```text
+React Frontend
+        │
+        ▼
+ API Gateway
+        │
+        ▼
+ Service Registry (Eureka)
+        │
+ ┌──────┴────────┐
+ ▼               ▼
+Question      Quiz
+ Service      Service
+        │
+        ▼
+   PostgreSQL
+```
 
 ---
 
 ## Services
 
-### Authentication Service
-
-Responsible for
-
-- User Registration
-- Login
-- JWT Token Generation
-- JWT Validation
-
----
 
 ### Question Service
 
@@ -137,7 +139,6 @@ Responsible for
 Responsible for
 
 - Request Routing
-- Authentication Filter
 - Load Balancing
 
 ---

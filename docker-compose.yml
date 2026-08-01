@@ -36,13 +36,6 @@ services:
     ports:
       - "8761:8761"
 
-    healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8761/actuator/health"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 30s
-
     networks:
       - quizsphere
 
@@ -58,20 +51,13 @@ services:
       postgres:
         condition: service_healthy
       service-registry:
-        condition: service_healthy
+        condition: service_started
 
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/questiondb
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
-
-    healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/actuator/health"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 45s
 
     networks:
       - quizsphere
@@ -88,20 +74,13 @@ services:
       postgres:
         condition: service_healthy
       service-registry:
-        condition: service_healthy
+        condition: service_started
 
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/quizdb
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
-
-    healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8090/actuator/health"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 45s
 
     networks:
       - quizsphere
@@ -116,24 +95,17 @@ services:
 
     depends_on:
       service-registry:
-        condition: service_healthy
+        condition: service_started
       question-service:
-        condition: service_healthy
+        condition: service_started
       quiz-service:
-        condition: service_healthy
+        condition: service_started
 
     environment:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
 
     ports:
       - "8765:8765"
-
-    healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8765/actuator/health"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 45s
 
     networks:
       - quizsphere
