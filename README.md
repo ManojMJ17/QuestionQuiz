@@ -6,6 +6,12 @@ A full-stack quiz platform: a Spring Boot microservices backend (service discove
 
 ---
 
+## 🎥 Project Demo
+
+<a href="./assets/QuizSphere-Demo.mp4">
+  <img src="./assets/thumbnail.png" alt="Watch Demo" width="900">
+</a>
+
 ## Features
 
 - Question Management
